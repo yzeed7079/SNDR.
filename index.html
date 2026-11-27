@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وزارة الداخلية | بوابة العمليات الموحدة</title>
+    <!-- استيراد خط تجوال وكايرو من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        moi: {
+                            dark: '#070d0a',
+                            card: '#0d1712',
+                            border: '#1b3326',
+                            green: '#006c35',
+                            greenLight: '#008f47',
+                            gold: '#c5a059',
+                            goldLight: '#e0bd75',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070d0a;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 108, 53, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(197, 160, 89, 0.08) 0%, transparent 45%);
+            color: #f3f4f6;
+            min-height: 100vh;
+        }
+
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070d0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1b3326;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c5a059;
+        }
+
+        /* تأثيرات البطاقات والأزرار */
+        .moi-card {
+            background: rgba(13, 23, 18, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid #1b3326;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .moi-nav-btn {
+            transition: all 0.25s ease;
+        }
+        .moi-nav-btn:hover {
+            transform: translateY(-3px);
+            border-color: #c5a059;
+            box-shadow: 0 8px 25px -5px rgba(197, 160, 89, 0.2);
+        }
+        .moi-nav-btn.active {
+            background: linear-gradient(135deg, rgba(0, 108, 53, 0.35) 0%, rgba(13, 23, 18, 0.95) 100%);
+            border-color: #c5a059;
+            box-shadow: 0 0 20px rgba(0, 108, 53, 0.35);
+        }
+
+        .moi-input {
+            background-color: #08100c;
+            border: 1px solid #1f3b2c;
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .moi-input:focus {
+            outline: none;
+            border-color: #c5a059;
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to left, #e0bd75, #c5a059, #a68038);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Tajawal, Cairo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.left-5{left:1.25rem}.top-0{top:0px}.top-5{top:1.25rem}.left-3\.5{left:0.875rem}.top-3{top:0.75rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mt-0\.5{margin-top:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-9{width:2.25rem}.w-full{width:100%}.w-10{width:2.5rem}.w-11{width:2.75rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-1\.5{gap:0.375rem}.gap-2\.5{gap:0.625rem}.gap-3\.5{gap:0.875rem}.gap-5{gap:1.25rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-3xl{border-radius:1.5rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r-4{border-right-width:4px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-moi-border{--tw-border-opacity:1;border-color:rgb(27 51 38 / var(--tw-border-opacity, 1))}.border-moi-gold\/40{border-color:rgb(197 160 89 / 0.4)}.border-moi-gold\/60{border-color:rgb(197 160 89 / 0.6)}.border-moi-green\/50{border-color:rgb(0 108 53 / 0.5)}.border-blue-700\/50{border-color:rgb(29 78 216 / 0.5)}.border-moi-border\/60{border-color:rgb(27 51 38 / 0.6)}.border-moi-gold\/50{border-color:rgb(197 160 89 / 0.5)}.border-moi-gold\/70{border-color:rgb(197 160 89 / 0.7)}.border-moi-green{--tw-border-opacity:1;border-color:rgb(0 108 53 / var(--tw-border-opacity, 1))}.border-moi-green\/40{border-color:rgb(0 108 53 / 0.4)}.border-red-700\/60{border-color:rgb(185 28 28 / 0.6)}.border-red-800\/60{border-color:rgb(153 27 27 / 0.6)}.border-red-900\/40{border-color:rgb(127 29 29 / 0.4)}.border-r-moi-gold{--tw-border-opacity:1;border-right-color:rgb(197 160 89 / var(--tw-border-opacity, 1))}.border-t-moi-gold{--tw-border-opacity:1;border-top-color:rgb(197 160 89 / var(--tw-border-opacity, 1))}.border-t-red-700{--tw-border-opacity:1;border-top-color:rgb(185 28 28 / var(--tw-border-opacity, 1))}.bg-\[\#09120e\]\/95{background-color:rgb(9 18 14 / 0.95)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-moi-card{--tw-bg-opacity:1;background-color:rgb(13 23 18 / var(--tw-bg-opacity, 1))}.bg-moi-dark{--tw-bg-opacity:1;background-color:rgb(7 13 10 / var(--tw-bg-opacity, 1))}.bg-moi-green\/30{background-color:rgb(0 108 53 / 0.3)}.bg-\[\#060b08\]{--tw-bg-opacity:1;background-color:rgb(6 11 8 / var(--tw-bg-opacity, 1))}.bg-\[\#08100c\]{--tw-bg-opacity:1;background-color:rgb(8 16 12 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-950\/50{background-color:rgb(69 26 3 / 0.5)}.bg-amber-950\/60{background-color:rgb(69 26 3 / 0.6)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-blue-950\/60{background-color:rgb(23 37 84 / 0.6)}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-moi-dark\/80{background-color:rgb(7 13 10 / 0.8)}.bg-moi-gold{--tw-bg-opacity:1;background-color:rgb(197 160 89 / var(--tw-bg-opacity, 1))}.bg-moi-gold\/15{background-color:rgb(197 160 89 / 0.15)}.bg-moi-green\/20{background-color:rgb(0 108 53 / 0.2)}.bg-moi-green\/25{background-color:rgb(0 108 53 / 0.25)}.bg-red-950\/15{background-color:rgb(69 10 10 / 0.15)}.bg-red-950\/60{background-color:rgb(69 10 10 / 0.6)}.bg-red-950\/70{background-color:rgb(69 10 10 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-moi-green{--tw-gradient-from:#006c35 var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 108 53 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#0d1f16\]{--tw-gradient-from:#0d1f16 var(--tw-gradient-from-position);--tw-gradient-to:rgb(13 31 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-moi-gold{--tw-gradient-from:#c5a059 var(--tw-gradient-from-position);--tw-gradient-to:rgb(197 160 89 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-800{--tw-gradient-from:#991b1b var(--tw-gradient-from-position);--tw-gradient-to:rgb(153 27 27 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#04361b\]{--tw-gradient-to:#04361b var(--tw-gradient-to-position)}.to-\[\#08110c\]{--tw-gradient-to:#08110c var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-moi-greenLight{--tw-gradient-to:#008f47 var(--tw-gradient-to-position)}.to-red-600{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-right{text-align:right}.font-heading{font-family:Cairo, sans-serif}.text-base{font-size:1rem;line-height:1.5rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-moi-gold{--tw-text-opacity:1;color:rgb(197 160 89 / var(--tw-text-opacity, 1))}.text-moi-goldLight{--tw-text-opacity:1;color:rgb(224 189 117 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-moi-gold\/20{--tw-shadow-color:rgb(197 160 89 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-moi-green\/30{--tw-shadow-color:rgb(0 108 53 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-red-900\/40{--tw-shadow-color:rgb(127 29 29 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-moi-green *::selection{--tw-bg-opacity:1;background-color:rgb(0 108 53 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-moi-green::selection{--tw-bg-opacity:1;background-color:rgb(0 108 53 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-gray-500:hover{--tw-border-opacity:1;border-color:rgb(107 114 128 / var(--tw-border-opacity, 1))}.hover\:bg-moi-border:hover{--tw-bg-opacity:1;background-color:rgb(27 51 38 / var(--tw-bg-opacity, 1))}.hover\:from-amber-500:hover{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-moi-greenLight:hover{--tw-gradient-from:#008f47 var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 143 71 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-red-700:hover{--tw-gradient-from:#b91c1c var(--tw-gradient-from-position);--tw-gradient-to:rgb(185 28 28 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-moi-gold:hover{--tw-gradient-to:#c5a059 var(--tw-gradient-to-position)}.hover\:to-moi-green:hover{--tw-gradient-to:#006c35 var(--tw-gradient-to-position)}.hover\:to-red-500:hover{--tw-gradient-to:#ef4444 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.peer:checked ~ .peer-checked\:border-moi-gold{--tw-border-opacity:1;border-color:rgb(197 160 89 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:bg-moi-green\/15{background-color:rgb(0 108 53 / 0.15)}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:w-96{width:24rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:flex{display:flex}}</style></head>
+<body class="antialiased selection:bg-moi-green selection:text-white flex flex-col">
+
+    <!-- حاوية الإشعارات المنبثقة (Toast Notifications) -->
+    <div id="toast-container" class="fixed top-5 left-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="border-b border-moi-border bg-[#09120e]/95 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <!-- شعار وزارة الداخلية (SVG مخصص) -->
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-moi-green to-[#04361b] border border-moi-gold/60 flex items-center justify-center shadow-lg shrink-0">
+                    <svg class="w-9 h-9 text-moi-goldLight" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 4L10 14V30C10 44.5 19.4 57.6 32 61C44.6 57.6 54 44.5 54 30V14L32 4Z" stroke="currentColor" stroke-width="3" fill="rgba(197,160,89,0.12)"></path>
+                        <path d="M32 16V46M24 22C26 26 29 28 32 28C35 28 38 26 40 22M22 30C25 33 28.5 34.5 32 34.5C35.5 34.5 39 33 42 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                        <path d="M21 49L43 37M43 49L21 37" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-moi-green/30 text-emerald-300 border border-moi-green/50">المملكة العربية السعودية</span>
+                        <span class="text-xs text-moi-gold font-semibold hidden md:inline">• نظام العمليات الميدانية</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-heading font-extrabold text-white tracking-wide mt-0.5">
+                        وزارة الداخلية <span class="gold-gradient-text">| البوابة الأمنية</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- شريط حالة النظام ونسخ الكود لـ GitHub -->
+            <div class="flex items-center gap-3">
+                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-moi-dark border border-moi-border text-xs text-gray-300">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>الربط السحابي متصل</span>
+                </div>
+                <button onclick="copySourceForGitHub()" title="نسخ كود الصفحة كاملاً لرفعه على GitHub" class="px-3.5 py-2 rounded-xl bg-moi-card hover:bg-moi-border border border-moi-gold/40 text-moi-goldLight text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+                    <i class="fa-brands fa-github text-base"></i>
+                    <span>نسخ كود GitHub</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- بطاقة تعريف هوية العسكري (تُحفظ تلقائياً وتُرسل كمنشن في كل إيمبد) -->
+        <section class="moi-card rounded-2xl p-5 sm:p-6 mb-8 border-r-4 border-r-moi-gold">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-moi-gold/15 border border-moi-gold/40 flex items-center justify-center text-moi-gold shrink-0 mt-0.5">
+                        <i class="fa-solid fa-id-badge text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-heading font-bold text-white">بيانات تعريف العسكري (للمنشن التلقائي)</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-0.5">أدخل اسمك في الديسكورد أو الـ User ID الخاص بك ليتم منشنك تلقائياً في جميع البلاغات والتقارير المرسلة.</p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-96">
+                    <label for="global-discord-user" class="block text-xs font-semibold text-moi-goldLight mb-1.5">
+                        اسمك أو منشن الديسكورد (مثال: <span dir="ltr" class="text-gray-300">&lt;@123456789&gt;</span> أو اسمك) <span class="text-red-400">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="global-discord-user" placeholder="اكتب اسمك أو ID الديسكورد هنا..." class="moi-input w-full rounded-xl px-4 py-2.5 pl-10 text-sm font-medium" oninput="saveSoldierIdentity(this.value)">
+                        <i class="fa-brands fa-discord absolute left-3.5 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- أزرار التنقل الرئيسية المرتبة بين الأنظمة الثلاثة -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <!-- زر 1: إضافة تقرير -->
+            <button onclick="switchTab('report')" id="btn-tab-report" class="moi-nav-btn active moi-card rounded-2xl p-5 text-right flex items-center gap-4 cursor-pointer">
+                <div class="w-14 h-14 rounded-2xl bg-moi-green/25 border border-moi-green text-emerald-400 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-moi-gold block mb-0.5">القسم الأول</span>
+                    <h3 class="text-lg font-heading font-extrabold text-white">إضافة تقرير</h3>
+                    <p class="text-xs text-gray-400 mt-1">رفع خطابات وتقارير المداهمات للضباط</p>
+                </div>
+            </button>
+
+            <!-- زر 2: نظام طلب إلقاء قبض -->
+            <button onclick="switchTab('warrant')" id="btn-tab-warrant" class="moi-nav-btn moi-card rounded-2xl p-5 text-right flex items-center gap-4 cursor-pointer">
+                <div class="w-14 h-14 rounded-2xl bg-red-950/60 border border-red-700/60 text-red-400 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-handcuffs"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-red-400 block mb-0.5">القسم الثاني</span>
+                    <h3 class="text-lg font-heading font-extrabold text-white">نظام طلب إلقاء قبض</h3>
+                    <p class="text-xs text-gray-400 mt-1">إصدار تعميم فوري ومذكرة قبض عامة</p>
+                </div>
+            </button>
+
+            <!-- زر 3: نظام المركبات والمهام -->
+            <button onclick="switchTab('missions')" id="btn-tab-missions" class="moi-nav-btn moi-card rounded-2xl p-5 text-right flex items-center gap-4 cursor-pointer">
+                <div class="w-14 h-14 rounded-2xl bg-amber-950/50 border border-moi-gold/60 text-moi-goldLight flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-car-on"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-moi-goldLight block mb-0.5">القسم الثالث</span>
+                    <h3 class="text-lg font-heading font-extrabold text-white">نظام المركبات والمهام</h3>
+                    <p class="text-xs text-gray-400 mt-1">طلب مهمة ميدانية حسب القطاع وتسليمها</p>
+                </div>
+            </button>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الأول: إضافة تقرير (تقارير المداهمات)                           -->
+        <!-- ===================================================================== -->
+        <section id="section-report" class="moi-card rounded-3xl p-6 sm:p-8 fade-in">
+            <div class="border-b border-moi-border pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-heading font-extrabold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-moi-gold"></i>
+                        <span>نموذج رفع تقرير مداهمة رسمي</span>
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">تعبئة البيانات العسكرية لإرسال خطاب رسمي موجه إلى سعادة الضابط المسؤول.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-moi-green/20 text-emerald-300 border border-moi-green/40 self-start">
+                    <i class="fa-solid fa-lock"></i> سري للغاية - العمليات
+                </span>
+            </div>
+
+            <form id="form-report" onsubmit="submitRaidReport(event)" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- اختيار القطاع -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">اختر قطاعك العسكري <span class="text-red-400">*</span></label>
+                        <select id="report-sector" required="" class="moi-input w-full rounded-xl px-4 py-3 text-sm sector-select">
+                            <option value="" disabled="" selected="">-- حدد القطاع --</option>
+                        <option value="الأمن العام">الأمن العام</option><option value="المرور">المرور</option><option value="الحرس الملكي">الحرس الملكي</option><option value="المباحث العامة">المباحث العامة</option><option value="مكافحة المخدرات">مكافحة المخدرات</option><option value="أمن الطرق">أمن الطرق</option><option value="الأمن البيئي">الأمن البيئي</option><option value="المجاهدين">المجاهدين</option></select>
+                    </div>
+
+                    <!-- اختيار الرتبة -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">ضع رتبتك العسكرية <span class="text-red-400">*</span></label>
+                        <select id="report-rank" required="" class="moi-input w-full rounded-xl px-4 py-3 text-sm rank-select">
+                            <option value="" disabled="" selected="">-- حدد الرتبة --</option>
+                        <option value="جندي">جندي</option><option value="جندي أول">جندي أول</option><option value="عريف">عريف</option><option value="وكيل رقيب">وكيل رقيب</option><option value="رقيب">رقيب</option><option value="رقيب أول">رقيب أول</option><option value="رئيس رقباء">رئيس رقباء</option><option value="ملازم">ملازم</option><option value="ملازم أول">ملازم أول</option><option value="نقيب">نقيب</option><option value="رائد">رائد</option><option value="مقدم">مقدم</option><option value="عقيد">عقيد</option><option value="عميد">عميد</option><option value="لواء">لواء</option><option value="فريق">فريق</option><option value="فريق أول">فريق أول</option></select>
+                    </div>
+
+                    <!-- الكود العسكري -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">ضع كودك العسكري <span class="text-red-400">*</span></label>
+                        <input type="text" id="report-code" required="" placeholder="مثال: درع 1" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+
+                <!-- اختيار شكل الخطاب (ورقي أو طباعة فقط - بدون صورة) -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-200 mb-2.5">حدد شكل الخطاب الرسمي <span class="text-red-400">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="letter-format" value="ورقي" checked="" class="peer sr-only" onchange="updateLetterPreview()">
+                            <div class="p-4 rounded-2xl border border-moi-border bg-[#08100c] peer-checked:border-moi-gold peer-checked:bg-moi-green/15 transition flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-moi-gold flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-scroll"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">خطاب ورقي رسمي</div>
+                                    <div class="text-xs text-gray-400">يُرسل بصيغة محضر ورقي مختوم وموثق</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="letter-format" value="طباعة" class="peer sr-only" onchange="updateLetterPreview()">
+                            <div class="p-4 rounded-2xl border border-moi-border bg-[#08100c] peer-checked:border-moi-gold peer-checked:bg-moi-green/15 transition flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-print"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">خطاب طباعة إلكترونية</div>
+                                    <div class="text-xs text-gray-400">يُرسل بصيغة برقية مطبوعة عبر النظام</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- تفاصيل المداهمة الواقعية -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">اسم / رتبة الضابط المستلم <span class="text-red-400">*</span></label>
+                        <input type="text" id="report-officer" required="" placeholder="مثال: سعادة النقيب / قائد العمليات" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">موقع المداهمة والوقت <span class="text-red-400">*</span></label>
+                        <input type="text" id="report-location" required="" placeholder="مثال: حي الشمال - مستودع رقم 4 - الساعة 02:30 ص" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-200 mb-2">تفاصيل تقرير المداهمة والمضبوطات <span class="text-red-400">*</span></label>
+                    <textarea id="report-details" rows="4" required="" placeholder="اكتب تفاصيل المداهمة بدقة (عدد المطلوبين المقبوض عليهم، المضبوطات، القوة المشاركة، وحالة الموقع بعد التطهير)..." class="moi-input w-full rounded-xl px-4 py-3 text-sm leading-relaxed"></textarea>
+                </div>
+
+                <!-- زر الإرسال -->
+                <div class="pt-2 flex justify-end">
+                    <button type="submit" id="btn-submit-report" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-moi-green to-moi-greenLight hover:from-moi-greenLight hover:to-moi-green text-white font-heading font-bold text-base shadow-lg shadow-moi-green/30 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>إرسال التقرير الرسمي لغرفة العمليات</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الثاني: نظام طلب إلقاء قبض                                     -->
+        <!-- ===================================================================== -->
+        <section id="section-warrant" class="moi-card rounded-3xl p-6 sm:p-8 hidden fade-in border-t-4 border-t-red-700">
+            <div class="border-b border-moi-border pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-heading font-extrabold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-red-500"></i>
+                        <span>نظام إصدار أمر إلقاء قبض وتعميم</span>
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">يُعمم هذا البلاغ فوراً في الروم العام لكافة الوحدات الأمنية لضبط المطلوب.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-red-950/70 text-red-300 border border-red-800/60 self-start">
+                    <i class="fa-solid fa-bullhorn"></i> تعميم عام عاجل
+                </span>
+            </div>
+
+            <form id="form-warrant" onsubmit="submitArrestWarrant(event)" class="space-y-6">
+                <!-- بيانات العسكري مقدم الطلب -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">القطاع العسكري <span class="text-red-400">*</span></label>
+                        <select id="warrant-sector" required="" class="moi-input w-full rounded-xl px-4 py-3 text-sm sector-select">
+                            <option value="" disabled="" selected="">-- حدد القطاع --</option>
+                        <option value="الأمن العام">الأمن العام</option><option value="المرور">المرور</option><option value="الحرس الملكي">الحرس الملكي</option><option value="المباحث العامة">المباحث العامة</option><option value="مكافحة المخدرات">مكافحة المخدرات</option><option value="أمن الطرق">أمن الطرق</option><option value="الأمن البيئي">الأمن البيئي</option><option value="المجاهدين">المجاهدين</option></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">الرتبة العسكرية <span class="text-red-400">*</span></label>
+                        <select id="warrant-rank" required="" class="moi-input w-full rounded-xl px-4 py-3 text-sm rank-select">
+                            <option value="" disabled="" selected="">-- حدد الرتبة --</option>
+                        <option value="جندي">جندي</option><option value="جندي أول">جندي أول</option><option value="عريف">عريف</option><option value="وكيل رقيب">وكيل رقيب</option><option value="رقيب">رقيب</option><option value="رقيب أول">رقيب أول</option><option value="رئيس رقباء">رئيس رقباء</option><option value="ملازم">ملازم</option><option value="ملازم أول">ملازم أول</option><option value="نقيب">نقيب</option><option value="رائد">رائد</option><option value="مقدم">مقدم</option><option value="عقيد">عقيد</option><option value="عميد">عميد</option><option value="لواء">لواء</option><option value="فريق">فريق</option><option value="فريق أول">فريق أول</option></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">الكود العسكري <span class="text-red-400">*</span></label>
+                        <input type="text" id="warrant-code" required="" placeholder="مثال: صقر 4" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+
+                <!-- بيانات الشخص المطلوب (بدون أي صورة) -->
+                <div class="p-5 rounded-2xl bg-red-950/15 border border-red-900/40 space-y-5">
+                    <h3 class="text-base font-heading font-bold text-red-300 flex items-center gap-2">
+                        <i class="fa-solid fa-user-secret"></i>
+                        <span>بيانات الشخص المطلوب أمنياً</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">اسم الشخص المطلوب <span class="text-red-400">*</span></label>
+                            <input type="text" id="warrant-suspect-name" required="" placeholder="الاسم الكامل أو اللقب المعروف به" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">درجة الخطورة / الحالة</label>
+                            <select id="warrant-danger" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                                <option value="خطير جداً - مسلح">🔴 خطير جداً - يُحتمل أنه مسلح</option>
+                                <option value="مطلوب جنائياً">🟠 مطلوب جنائياً - هارب من العدالة</option>
+                                <option value="مطلوب للتحقيق">🟡 مطلوب للتحقيق والاستجواب</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-200 mb-2">سبب إلقاء القبض والتهم الموجهة <span class="text-red-400">*</span></label>
+                        <textarea id="warrant-reason" rows="4" required="" placeholder="اذكر سبب طلب إلقاء القبض، الجرائم المرتكبة، وأوصاف المركبة أو آخر موقع شوهد فيه..." class="moi-input w-full rounded-xl px-4 py-3 text-sm leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                    <button type="submit" id="btn-submit-warrant" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-red-800 to-red-600 hover:from-red-700 hover:to-red-500 text-white font-heading font-bold text-base shadow-lg shadow-red-900/40 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-gavel"></i>
+                        <span>إصدار وتعميم أمر إلقاء القبض</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الثالث: نظام المركبات والمهام الميدانية                        -->
+        <!-- ===================================================================== -->
+        <section id="section-missions" class="moi-card rounded-3xl p-6 sm:p-8 hidden fade-in border-t-4 border-t-moi-gold">
+            <div class="border-b border-moi-border pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-heading font-extrabold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-route text-moi-gold"></i>
+                        <span>نظام المركبات والمهام الميدانية</span>
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">استلم مهمتك الميدانية المخصصة حسب قطاعك العسكري وارفع تقرير الإنجاز.</p>
+                </div>
+                
+                <!-- مؤشر الخطوات -->
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <span id="step-badge-1" class="px-3 py-1.5 rounded-lg bg-moi-gold text-black">1. البيانات</span>
+                    <i class="fa-solid fa-chevron-left text-gray-500"></i>
+                    <span id="step-badge-2" class="px-3 py-1.5 rounded-lg bg-moi-dark border border-moi-border text-gray-400">2. المهمة</span>
+                    <i class="fa-solid fa-chevron-left text-gray-500"></i>
+                    <span id="step-badge-3" class="px-3 py-1.5 rounded-lg bg-moi-dark border border-moi-border text-gray-400">3. التسليم</span>
+                </div>
+            </div>
+
+            <!-- الخطوة 1: إدخال الكود العسكري والقطاع -->
+            <div id="mission-step-1" class="space-y-6 fade-in">
+                <div class="p-5 rounded-2xl bg-[#08100c] border border-moi-border">
+                    <h3 class="text-base font-heading font-bold text-moi-goldLight mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-car-side"></i>
+                        <span>الخطوة الأولى: تسجيل بيانات الدورية وطلب مهمة جديدة</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">ضع كودك العسكري <span class="text-red-400">*</span></label>
+                            <input type="text" id="mission-code" placeholder="مثال: رعد 10" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">ضع قطاعك العسكري <span class="text-red-400">*</span></label>
+                            <select id="mission-sector" class="moi-input w-full rounded-xl px-4 py-3 text-sm sector-select">
+                                <option value="" disabled="" selected="">-- اختر قطاعك لاستلام المهمة --</option>
+                            <option value="الأمن العام">الأمن العام</option><option value="المرور">المرور</option><option value="الحرس الملكي">الحرس الملكي</option><option value="المباحث العامة">المباحث العامة</option><option value="مكافحة المخدرات">مكافحة المخدرات</option><option value="أمن الطرق">أمن الطرق</option><option value="الأمن البيئي">الأمن البيئي</option><option value="المجاهدين">المجاهدين</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="goToMissionStep2()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-moi-gold to-amber-600 hover:from-amber-500 hover:to-moi-gold text-black font-heading font-extrabold text-base shadow-lg shadow-moi-gold/20 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <span>التالي (استلام المهمة الميدانية)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 2: عرض المهمة المسندة حسب القطاع -->
+            <div id="mission-step-2" class="space-y-6 hidden fade-in">
+                <div class="rounded-2xl bg-gradient-to-br from-[#0d1f16] to-[#08110c] border-2 border-moi-gold/70 p-6 relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-moi-green/30 border border-moi-green text-emerald-300 text-xs font-bold" id="assigned-sector-badge">
+                            قطاع: المرور
+                        </span>
+                        <button type="button" onclick="rerollMission()" class="text-xs font-bold text-moi-goldLight hover:text-white bg-moi-dark/80 border border-moi-gold/40 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>تغيير المهمة (مهمة أخرى)</span>
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-heading font-extrabold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-moi-gold"></i>
+                        <span>المهمة الميدانية المسندة إليك:</span>
+                    </h3>
+
+                    <!-- بطاقة تفاصيل المهمة -->
+                    <div class="p-5 rounded-xl bg-black/40 border border-moi-border space-y-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block mb-1">المطلوب تنفيذه:</span>
+                            <p id="mission-title-display" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-moi-border/60">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-700/50 text-blue-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">المدة المحددة</span>
+                                    <span id="mission-duration-display" class="text-sm font-bold text-white"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-950/60 border border-moi-gold/50 text-moi-goldLight flex items-center justify-center">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">الجائزة والمكافأة</span>
+                                    <span id="mission-reward-display" class="text-sm font-bold text-moi-goldLight"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button type="button" onclick="backToMissionStep1()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-moi-dark border border-moi-border hover:border-gray-500 text-gray-300 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>رجوع لتعديل البيانات</span>
+                    </button>
+
+                    <button type="button" onclick="goToMissionStep3()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-moi-green to-moi-greenLight hover:from-moi-greenLight hover:to-moi-green text-white font-heading font-extrabold text-base shadow-lg shadow-moi-green/30 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <span>التالي (تم إنجاز المهمة - رفع التقرير)</span>
+                        <i class="fa-solid fa-check-double"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 3: نموذج تسليم المهمة المنجزة -->
+            <form id="mission-step-3" onsubmit="submitCompletedMission(event)" class="space-y-6 hidden fade-in">
+                <div class="p-5 rounded-2xl bg-[#08100c] border border-moi-border space-y-5">
+                    <h3 class="text-base font-heading font-bold text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>الخطوة الثالثة: توثيق إنجاز المهمة الميدانية</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">كم خلصت مهمة؟ <span class="text-red-400">*</span></label>
+                            <input type="text" id="mission-completed-count" required="" placeholder="مثال: 1 مهمة كاملة (5 مخالفات)" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">كم المدة؟ <span class="text-red-400">*</span></label>
+                            <input type="text" id="mission-actual-time" required="" placeholder="مثال: ساعتين ونصف" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-2">بمساعدة مين؟ <span class="text-red-400">*</span></label>
+                            <input type="text" id="mission-assistants" required="" placeholder="مثال: درع 2، صقر 5 (أو فردي)" class="moi-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button type="button" onclick="backToMissionStep2()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-moi-dark border border-moi-border hover:border-gray-500 text-gray-300 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>رجوع لتفاصيل المهمة</span>
+                    </button>
+
+                    <button type="submit" id="btn-submit-mission" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-moi-green to-moi-greenLight hover:from-moi-greenLight hover:to-moi-green text-white font-heading font-extrabold text-base shadow-lg shadow-moi-green/30 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>إرسال واعتماد إنجاز المهمة</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="border-t border-moi-border bg-[#060b08] py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-moi-gold"></i>
+                <span>جميع الحقوق محفوظة © قيادة العمليات المشتركة - وزارة الداخلية</span>
+            </div>
+            <div>
+                <span>مخصص لأنظمة الرول بلاي (Discord RP) • جاهز للاستضافة على GitHub Pages</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- السكربت البرمجي وقاعدة البيانات والويب هوك                           -->
+    <!-- ===================================================================== -->
+    <script>
+        // روابط الويب هوك المحددة لكل نظام
+        const WEBHOOKS = {
+            REPORT: "https://discord.com/api/webhooks/1575664658424139887/9gaVP8AkczJh0NDSODshmIJ3vCsdZCP25vDPf4Q2G7AIT_mGBGvnqNuydsa-qLziN1A0",
+            WARRANT: "https://discord.com/api/webhooks/1575666113906475130/i4EprO-XJ_1zp7bIdXV3CWPIlJp0QkvLuWg7B55suuD0urcAL6CwNtvGDN64bNva5LCd",
+            MISSIONS: "https://discord.com/api/webhooks/1575667631426506875/pEhqFOXoxumWOd12KHaPkpDyQBjxhGLKzXQYPLWpucBpD2OXKRUxxCPtC-ZZ_B-nvjzE"
+        };
+
+        // جميع الرتب العسكرية السعودية من جندي إلى فريق أول
+        const SAUDI_MILITARY_RANKS = [
+            "جندي",
+            "جندي أول",
+            "عريف",
+            "وكيل رقيب",
+            "رقيب",
+            "رقيب أول",
+            "رئيس رقباء",
+            "ملازم",
+            "ملازم أول",
+            "نقيب",
+            "رائد",
+            "مقدم",
+            "عقيد",
+            "عميد",
+            "لواء",
+            "فريق",
+            "فريق أول"
+        ];
+
+        // القطاعات العسكرية الثمانية
+        const SECTORS = [
+            "الأمن العام",
+            "المرور",
+            "الحرس الملكي",
+            "المباحث العامة",
+            "مكافحة المخدرات",
+            "أمن الطرق",
+            "الأمن البيئي",
+            "المجاهدين"
+        ];
+
+        // قاعدة بيانات المهام الميدانية (أكثر من 10 مهام لكل قطاع من القطاعات الثمانية)
+        const SECTOR_MISSIONS = {
+            "المرور": [
+                { title: "حرر 5 مخالفات على خمس مخالفين", duration: "6 ساعات", reward: "40 نقطة إضافية" },
+                { title: "إقامة نقطة تفتيش مرورية على الطريق الدائري وضبط 4 مركبات بدون لوحات أو رخصة قيادة", duration: "4 ساعات", reward: "35 نقطة إضافية" },
+                { title: "حجز 3 مركبات مخالفة لأنظمة التظليل الكاتم أو التعديل غير النظامي", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تنظيم حركة السير في التقاطعات الحيوية وقت الذروة وفك الاختناقات المرورية", duration: "3 ساعات", reward: "30 نقطة إضافية" },
+                { title: "رصد وضبط 4 مخالفين للسرعة الزائدة والقيادة المتهورة داخل الأحياء السكنية", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "مباشرة 3 حوادث مرورية وتخطيطها بدقة مع تأمين سلامة الطريق", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "ضبط 3 مركبات تمارس التفحيط والاستعراض وإحالة سائقيها للهيئة المرورية", duration: "6 ساعات", reward: "60 نقطة إضافية" },
+                { title: "تفتيش 6 شاحنات نقل ثقيل والتأكد من التزامها بأوقات الدخول المسموحة", duration: "4 ساعات", reward: "35 نقطة إضافية" },
+                { title: "تحرير 7 مخالفات عدم ربط حزام الأمان واستخدام الجوال أثناء القيادة", duration: "5 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تأمين مسار مرور آمن لسيارات الإسعاف والدفاع المدني في وسط المدينة", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "رصد وإزالة 4 مركبات مهملة تعيق حركة السير في الشوارع الرئيسية", duration: "4 ساعات", reward: "30 نقطة إضافية" }
+            ],
+            "الأمن العام": [
+                { title: "تنفيذ دورية أمنية شاملة في الأحياء السكنية لمدة ساعتين وضبط 3 حالات اشتباه", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "الاستجابة السريعة لـ 4 بلاغات طوارئ (911) والتعامل معها باحترافية", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "إقامة طوق أمني وتفتيش دقيق في منطقة تجارية شهدت بلاغات سرقة", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "القبض على 2 من المطلوبين في قضايا اعتداء أو سطو وتسليمهم لمركز الشرطة", duration: "6 ساعات", reward: "55 نقطة إضافية" },
+                { title: "فض 3 تجمعات مخالفة للنظام العام وتفريقها دون خسائر", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "تأمين محيط البنوك ومراكز الصرافة خلال فترة إيداع الأموال", duration: "4 ساعات", reward: "35 نقطة إضافية" },
+                { title: "تنفيذ حملة تفتيش على الهويات في الأسواق الشعبية وضبط المخالفين", duration: "5 ساعات", reward: "40 نقطة إضافية" },
+                { title: "مساندة دوريات المرور في إغلاق منطقة حادث جنائي وحفظ مسرح الجريمة", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "مراقبة وتأمين الفعاليات والمجمعات الكبرى ومنع أي إخلال بالأمن", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "ضبط 3 أسلحة بيضاء أو غير مرخصة خلال نقاط التفتيش المفاجئة", duration: "6 ساعات", reward: "50 نقطة إضافية" },
+                { title: "إجراء مسح أمني للمستودعات المهجورة في أطراف المدينة", duration: "4 ساعات", reward: "40 نقطة إضافية" }
+            ],
+            "مكافحة المخدرات": [
+                { title: "تنفيذ كمين محكم والقبض على مروج مواد مخدرة بالجرم المشهود", duration: "6 ساعات", reward: "60 نقطة إضافية" },
+                { title: "مراقبة سرية لأحد الأوكار المشبوهة لمدة 3 ساعات وجمع الأدلة الكاملة", duration: "5 ساعات", reward: "50 نقطة إضافية" },
+                { title: "مداهمة شقة تستخدم لتخزين وترويج الممنوعات ومصادرة كافة المضبوطات", duration: "6 ساعات", reward: "65 نقطة إضافية" },
+                { title: "إقامة نقطة تفتيش سرية على مداخل المدينة وضبط 2 من مهربي الممنوعات", duration: "5 ساعات", reward: "55 نقطة إضافية" },
+                { title: "تتبع مركبة مشبوهة في المنطقة الصناعية وإيقافها وتفتيشها بدقة", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "التحقيق الميداني مع 3 مشتبه بهم لكشف مصدر توزيع المواد المحظورة", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تمشيط المناطق المشبوهة ليلاً وضبط 4 متعاطين وتحويلهم للجهات المختصة", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تنفيذ عملية تسليم مراقب بالتنسيق مع غرفة العمليات للإطاحة برأس الشبكة", duration: "6 ساعات", reward: "70 نقطة إضافية" },
+                { title: "تفتيش 5 مركبات مشبوهة في المواقف العامة بحثاً عن مخابئ سرية", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تأمين نقل كمية كبيرة من المضبوطات المخدرة إلى مقر الإدارة الرئيسي", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "جمع معلومات استخباراتية حول نشاط الترويج في الأحياء الشرقية", duration: "4 ساعات", reward: "45 نقطة إضافية" }
+            ],
+            "المباحث العامة": [
+                { title: "تنفيذ مهمة رصد وتعقب سري لهدف مطلوب في قضية أمنية خطيرة", duration: "6 ساعات", reward: "65 نقطة إضافية" },
+                { title: "جمع معلومات استخباراتية دقيقة حول خلية مشبوهة ورفع تقرير مفصل", duration: "5 ساعات", reward: "55 نقطة إضافية" },
+                { title: "الاندماج بالزي المدني في منطقة حيوية لكشف أنشطة غير قانونية", duration: "4 ساعات", reward: "50 نقطة إضافية" },
+                { title: "مداهمة سرية خاطفة والقبض على مطلوب دون إثارة الانتباه", duration: "5 ساعات", reward: "60 نقطة إضافية" },
+                { title: "إجراء استجواب ميداني وتحليل أقوال 3 شهود في قضية أمن دولة", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "مراقبة تحركات 3 مركبات مشبوهة وتوثيق أرقام لوحاتها ومساراتها", duration: "5 ساعات", reward: "50 نقطة إضافية" },
+                { title: "تأمين المعلومات الاستباقية قبل انعقاد مؤتمر أو اجتماع رسمي هام", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "الكشف عن هوية متورطين في جرائم إلكترونية وتهديد الأمن العام", duration: "6 ساعات", reward: "60 نقطة إضافية" },
+                { title: "تنفيذ تفتيش سري لموقع مشبوه ومصادرة أجهزة ووثائق هامة", duration: "5 ساعات", reward: "55 نقطة إضافية" },
+                { title: "تتبع مصدر تمويل مشبوه ورفع ملف القضية للقيادة العليا", duration: "6 ساعات", reward: "65 نقطة إضافية" },
+                { title: "تأمين حماية سرية لشاهد رئيسي في قضية كبرى أثناء نقله", duration: "4 ساعات", reward: "50 نقطة إضافية" }
+            ],
+            "الحرس الملكي": [
+                { title: "تأمين موكب رسمي رفيع المستوى من نقطة الانطلاق حتى الوصول بدون أي ثغرات", duration: "4 ساعات", reward: "55 نقطة إضافية" },
+                { title: "حراسة وتأمين البوابة الرئيسية لأحد القصور والمنشآت الملكية لمدة 3 ساعات", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تنفيذ مسح أمني وتفتيش محيطي شامل لموقع استضافة وفد رسمي", duration: "5 ساعات", reward: "50 نقطة إضافية" },
+                { title: "مرافقة وحماية شخصية هامة (VIP) خلال جولة ميدانية في العاصمة", duration: "4 ساعات", reward: "55 نقطة إضافية" },
+                { title: "تفتيش جميع المركبات والأفراد الداخلين إلى المنطقة المحمية بدقة متناهية", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "التعامل الفوري مع حالة اقتراب مشبوهة من الحرم الأمني وإبعاد الخطر", duration: "3 ساعات", reward: "50 نقطة إضافية" },
+                { title: "تنظيم وتأمين خط سير المواكب بالتنسيق الكامل مع دوريات المرور", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تنفيذ تمرين جاهزية واستجابة سريعة لحماية الشخصيات الهامة", duration: "3 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تأمين مهبط الطائرات المروحية الخاصة بالمواكب الرسمية", duration: "4 ساعات", reward: "50 نقطة إضافية" },
+                { title: "مراقبة الكاميرات ونقاط التفتيش الداخلية في مقر الإقامة الرسمي", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تأمين حفل استقبال رسمي وتنظيم دخول كبار الشخصيات", duration: "5 ساعات", reward: "50 نقطة إضافية" }
+            ],
+            "أمن الطرق": [
+                { title: "تمشيط الطريق السريع لمسافة 50 كم وضبط 5 مخالفين للسرعة والتجاوز الخاطئ", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "إقامة نقطة تفتيش رئيسية على مدخل المدينة وتدقيق هويات 10 مسافرين", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تقديم المساعدة الإنسانية والميدانية لـ 3 مركبات متعطلة على الطريق السريع", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "ضبط شاحنتين تتجاوزان الحمولة النظامية أو تسيران في مسار ممنوع", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "إغلاق وتأمين موقع حادث مروري بليغ على الطريق السريع حتى إزالة الآثار", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "رصد وملاحقة مركبة هاربة على الطريق السريع وإيقافها بأمان", duration: "5 ساعات", reward: "55 نقطة إضافية" },
+                { title: "تفتيش الحافلات والشاحنات القادمة من خارج المنطقة لمنع التهريب", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "إزالة عوائق أو إطارات تالفة من وسط الطريق السريع لضمان سلامة المسافرين", duration: "3 ساعات", reward: "30 نقطة إضافية" },
+                { title: "مراقبة الاستراحات ومحطات الوقود على الطرق السريعة وضبط أي مخالفات", duration: "4 ساعات", reward: "35 نقطة إضافية" },
+                { title: "تأمين قوافل النقل الحيوية والتموينية العابرة بين المدن", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تنفيذ دورية رصد ليلي على الطرق المظلمة للحد من الحوادث", duration: "4 ساعات", reward: "40 نقطة إضافية" }
+            ],
+            "الأمن البيئي": [
+                { title: "تنفيذ دورية مراقبة في المحميات الطبيعية وضبط 3 مخالفين للصيد الجائر", duration: "5 ساعات", reward: "50 نقطة إضافية" },
+                { title: "ضبط مركبتين محملتين بالحطب المحلي ومصادرة المضبوطات وتطبيق الغرامات", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "رصد وضبط 3 حالات تجريف تربة أو تعدي على الأراضي الحكومية والغطاء النباتي", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "التفتيش على المتنزهات البرية وضبط مخالفات إشعال النار في غير الأماكن المخصصة", duration: "3 ساعات", reward: "35 نقطة إضافية" },
+                { title: "ملاحقة وضبط صيادين يستخدمون أسلحة نارية أو وسائل صيد محظورة", duration: "6 ساعات", reward: "55 نقطة إضافية" },
+                { title: "تفتيش أسواق بيع الحطب والفحم للتأكد من نظامية التصاريح", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "ضبط شاحنة تقوم برمي المخلفات الصناعية أو النفايات في الأودية والشعاب", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "حماية مناطق التشجير والمشاريع البيئية من الرعي الجائر", duration: "4 ساعات", reward: "35 نقطة إضافية" },
+                { title: "الاستجابة لبلاغ عن احتجاز حيوانات برية نادرة وتحريرها بالتنسيق مع المختصين", duration: "5 ساعات", reward: "50 نقطة إضافية" },
+                { title: "إقامة نقطة تفتيش على مداخل المناطق البرية والمحميات خلال عطلة نهاية الأسبوع", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "رصد وتوثيق التعديات البيئية في الأودية ورفع محاضر الضبط", duration: "4 ساعات", reward: "40 نقطة إضافية" }
+            ],
+            "المجاهدين": [
+                { title: "تنفيذ دورية استطلاع وتمشيط في المناطق الجبلية والوعرة لضبط المتسللين", duration: "6 ساعات", reward: "55 نقطة إضافية" },
+                { title: "حراسة وتأمين المنشآت الحيوية ومصادر المياه في المناطق النائية", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "مساندة القطاعات الأمنية في مداهمة موقع وعِر يصعب الوصول إليه", duration: "5 ساعات", reward: "55 نقطة إضافية" },
+                { title: "إقامة كمين ليلي في الممرات الترابية وضبط مهربين أو متسللين", duration: "6 ساعات", reward: "60 نقطة إضافية" },
+                { title: "تفتيش المركبات الرباعية الدفع في المناطق الصحراوية والتأكد من هويات الركاب", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "تأمين نقاط المراقبة المتقدمة على أطراف المنطقة ومنع أي تسلل", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "المشاركة في عمليات البحث والإنقاذ عن مفقودين في المناطق الصحراوية الوعرة", duration: "6 ساعات", reward: "60 نقطة إضافية" },
+                { title: "ضبط مركبة بدون لوحات تسير في الطرق الترابية وتهرب من نقاط التفتيش", duration: "4 ساعات", reward: "45 نقطة إضافية" },
+                { title: "تأمين خطوط الإمداد والطرق الترابية الحيوية للقوات الأمنية", duration: "4 ساعات", reward: "40 نقطة إضافية" },
+                { title: "رصد التحركات المشبوهة في الأودية البعيدة ورفع إحداثياتها لغرفة العمليات", duration: "5 ساعات", reward: "45 نقطة إضافية" },
+                { title: "حماية المواقع الأثرية والمنشآت البعيدة عن النطاق العمراني", duration: "4 ساعات", reward: "40 نقطة إضافية" }
+            ]
+        };
+
+        // متغير لحفظ المهمة الحالية المختارة للعسكري
+        let currentAssignedMission = null;
+        let currentMissionIndex = -1;
+
+        // عند تحميل الصفحة
+        document.addEventListener("DOMContentLoaded", () => {
+            populateSelects();
+            loadSoldierIdentity();
+        });
+
+        // تعبئة قوائم القطاعات والرتب العسكرية تلقائياً
+        function populateSelects() {
+            const sectorSelects = document.querySelectorAll(".sector-select");
+            sectorSelects.forEach(select => {
+                SECTORS.forEach(sector => {
+                    const option = document.createElement("option");
+                    option.value = sector;
+                    option.textContent = sector;
+                    select.appendChild(option);
+                });
+            });
+
+            const rankSelects = document.querySelectorAll(".rank-select");
+            rankSelects.forEach(select => {
+                SAUDI_MILITARY_RANKS.forEach(rank => {
+                    const option = document.createElement("option");
+                    option.value = rank;
+                    option.textContent = rank;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // حفظ واسترجاع اسم/منشن العسكري في LocalStorage
+        function saveSoldierIdentity(val) {
+            localStorage.setItem("moi_soldier_discord", val.trim());
+        }
+
+        function loadSoldierIdentity() {
+            const saved = localStorage.getItem("moi_soldier_discord");
+            if (saved) {
+                document.getElementById("global-discord-user").value = saved;
+            }
+        }
+
+        // تنسيق المنشن للإرسال في ديسكورد
+        function getFormattedMention() {
+            const raw = document.getElementById("global-discord-user").value.trim();
+            if (!raw) return null;
+            // إذا أدخل المستخدم أرقام ID فقط نحولها تلقائياً لمنشن ديسكورد حقيقي <@ID>
+            if (/^\d{17,20}$/.test(raw)) {
+                return `<@${raw}>`;
+            }
+            return raw;
+        }
+
+        // التبديل بين الأقسام الثلاثة
+        function switchTab(tabName) {
+            const tabs = ["report", "warrant", "missions"];
+            tabs.forEach(t => {
+                document.getElementById(`section-${t}`).classList.add("hidden");
+                document.getElementById(`btn-tab-${t}`).classList.remove("active");
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove("hidden");
+            document.getElementById(`btn-tab-${tabName}`).classList.add("active");
+        }
+
+        // إشعارات منبثقة احترافية (بديل alert)
+        function showToast(title, message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            
+            const colors = {
+                success: "border-emerald-500 bg-[#0b1f15] text-emerald-100",
+                error: "border-red-500 bg-[#240c0c] text-red-100",
+                warning: "border-amber-500 bg-[#241b0b] text-amber-100"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-400",
+                error: "fa-circle-xmark text-red-400",
+                warning: "fa-triangle-exclamation text-amber-400"
+            };
+
+            toast.className = `pointer-events-auto border-r-4 ${colors[type]} p-4 rounded-xl shadow-2xl flex items-start gap-3 fade-in backdrop-blur-md`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-xl mt-0.5"></i>
+                <div class="flex-1">
+                    <h4 class="font-heading font-bold text-sm">${title}</h4>
+                    <p class="text-xs opacity-90 mt-1 leading-relaxed">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(-20px)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // دالة إرسال البيانات للويب هوك
+        async function sendToWebhook(url, payload, buttonEl, originalBtnHtml) {
+            buttonEl.disabled = true;
+            buttonEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الإرسال لغرفة العمليات...</span>`;
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok || response.status === 204) {
+                    showToast("تم الإرسال بنجاح", "تم اعتماد وإرسال البلاغ إلى روم العمليات في الديسكورد.", "success");
+                    return true;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                console.error("Webhook Error:", error);
+                showToast("تعذر الإرسال", "حدث خطأ أثناء الاتصال بالويب هوك، تأكد من اتصال الإنترنت أو صلاحيات الرابط.", "error");
+                return false;
+            } finally {
+                buttonEl.disabled = false;
+                buttonEl.innerHTML = originalBtnHtml;
+            }
+        }
+
+        // =========================================================================
+        // 1. معالجة إرسال تقرير المداهمة (النظام الأول)
+        // =========================================================================
+        async function submitRaidReport(e) {
+            e.preventDefault();
+            const mention = getFormattedMention();
+            if (!mention) {
+                showToast("تنبيه الهوية", "يرجى إدخال اسمك أو منشن الديسكورد في الخانة العلوية أولاً.", "warning");
+                document.getElementById("global-discord-user").focus();
+                return;
+            }
+
+            const sector = document.getElementById("report-sector").value;
+            const rank = document.getElementById("report-rank").value;
+            const code = document.getElementById("report-code").value.trim();
+            const format = document.querySelector('input[name="letter-format"]:checked').value;
+            const officer = document.getElementById("report-officer").value.trim();
+            const location = document.getElementById("report-location").value.trim();
+            const details = document.getElementById("report-details").value.trim();
+
+            const isPaper = format === "ورقي";
+            const headerBanner = isPaper 
+                ? "📜 **خطاب عسكري ورقي رسمي (مختوم وموثق)**" 
+                : "🖨️ **برقية وخطاب مطبوع إلكترونياً عبر النظام**";
+
+            // صياغة خطاب عسكري واقعي من الجندي/الفرد إلى الضابط
+            const realisticLetter = 
+`${headerBanner}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+**بسم الله الرحمن الرحيم**
+**المملكة العربية السعودية — وزارة الداخلية**
+**القطاع:** ${sector}
+
+**إلى / ${officer} — حفظه الله**
+**السلام عليكم ورحمة الله وبركاته،،،**
+
+أرفع لسعادتكم هذا التقرير الميداني بشأن **عملية المداهمة الأمنية** المنفذة في موقع (**${location}**)، حيث تم الانتقال إلى الموقع بناءً على التوجيهات الصادرة وتطويق المكان بالكامل والتعامل مع الموقف وفق الأنظمة والتعليمات العسكرية المتبعة.
+
+**📋 تفاصيل الواقعة والمضبوطات:**
+> ${details.replace(/\n/g, "\n> ")}
+
+تم تحريز كافة المضبوطات وإعداد المحاضر اللازمة وإحالة المقبوض عليهم إلى جهة الاختصاص لاستكمال الإجراءات النظامية.
+هذا ما لزم رفعه لسعادتكم، وتقبلوا فائق التحية والتقدير،،،
+
+**مقدم التقرير:**
+• **الرتبة:** ${rank}
+• **الكود العسكري:** \`${code}\`
+• **القطاع:** ${sector}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+            const payload = {
+                username: "وزارة الداخلية - نظام التقارير",
+                content: `📨 **تقرير مداهمة جديد مرفوع من:** ${mention}`,
+                embeds: [
+                    {
+                        title: isPaper ? "📜 خطاب ورقي رسمي | تقرير مداهمة" : "🖨️ خطاب مطبوع | تقرير مداهمة",
+                        description: realisticLetter,
+                        color: isPaper ? 12951641 : 27765, // ذهبي للورقي، أخضر وزارة الداخلية للمطبوع
+                        fields: [
+                            { name: "🛡️ القطاع", value: sector, inline: true },
+                            { name: "🎖️ الرتبة", value: rank, inline: true },
+                            { name: "📟 الكود العسكري", value: code, inline: true },
+                            { name: "📄 نوع الخطاب", value: format, inline: true },
+                            { name: "📍 موقع المداهمة", value: location, inline: true }
+                        ],
+                        footer: {
+                            text: "وزارة الداخلية • غرفة العمليات المشتركة"
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            const btn = document.getElementById("btn-submit-report");
+            const ok = await sendToWebhook(WEBHOOKS.REPORT, payload, btn, btn.innerHTML);
+            if (ok) {
+                document.getElementById("form-report").reset();
+            }
+        }
+
+        // =========================================================================
+        // 2. معالجة نظام طلب إلقاء القبض (النظام الثاني - بدون أي صورة)
+        // =========================================================================
+        async function submitArrestWarrant(e) {
+            e.preventDefault();
+            const mention = getFormattedMention();
+            if (!mention) {
+                showToast("تنبيه الهوية", "يرجى إدخال اسمك أو منشن الديسكورد في الخانة العلوية أولاً.", "warning");
+                document.getElementById("global-discord-user").focus();
+                return;
+            }
+
+            const sector = document.getElementById("warrant-sector").value;
+            const rank = document.getElementById("warrant-rank").value;
+            const code = document.getElementById("warrant-code").value.trim();
+            const suspectName = document.getElementById("warrant-suspect-name").value.trim();
+            const danger = document.getElementById("warrant-danger").value;
+            const reason = document.getElementById("warrant-reason").value.trim();
+
+            const payload = {
+                username: "وزارة الداخلية - التعميم الأمني",
+                content: `🚨 **تعميم أمني وأمر إلقاء قبض صادر بواسطة:** ${mention}`,
+                embeds: [
+                    {
+                        title: "🚨 أمر إلقاء قبض وتعميم أمني عاجل",
+                        description: `تُعمم **وزارة الداخلية** على كافة الدوريات والقطاعات الأمنية في الميدان بضرورة البحث والتحري والقبض الفوري على المطلوب الموضحة بياناته أدناه:`,
+                        color: 13632027, // أحمر داكن تحذيري
+                        fields: [
+                            { name: "👤 اسم الشخص المطلوب", value: `**${suspectName}**`, inline: true },
+                            { name: "⚠️ درجة الخطورة", value: danger, inline: true },
+                            { name: "⚖️ سبب إلقاء القبض والتهم", value: reason, inline: false },
+                            { name: "🛡️ القطاع المُعمِّم", value: sector, inline: true },
+                            { name: "🎖️ رتبة العسكري", value: rank, inline: true },
+                            { name: "📟 الكود العسكري", value: `\`${code}\``, inline: true }
+                        ],
+                        footer: {
+                            text: "وزارة الداخلية • نظام المطلوبين والتعميم العام"
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            const btn = document.getElementById("btn-submit-warrant");
+            const ok = await sendToWebhook(WEBHOOKS.WARRANT, payload, btn, btn.innerHTML);
+            if (ok) {
+                document.getElementById("form-warrant").reset();
+            }
+        }
+
+        // =========================================================================
+        // 3. معالجة نظام المركبات والمهام الميدانية (النظام الثالث)
+        // =========================================================================
+        function updateMissionStepBadges(activeStep) {
+            for (let i = 1; i <= 3; i++) {
+                const badge = document.getElementById(`step-badge-${i}`);
+                if (i === activeStep) {
+                    badge.className = "px-3 py-1.5 rounded-lg bg-moi-gold text-black font-extrabold";
+                } else if (i < activeStep) {
+                    badge.className = "px-3 py-1.5 rounded-lg bg-moi-green text-white font-bold";
+                } else {
+                    badge.className = "px-3 py-1.5 rounded-lg bg-moi-dark border border-moi-border text-gray-400";
+                }
+            }
+        }
+
+        function goToMissionStep2() {
+            const mention = getFormattedMention();
+            if (!mention) {
+                showToast("تنبيه الهوية", "يرجى إدخال اسمك أو منشن الديسكورد في الخانة العلوية أولاً.", "warning");
+                document.getElementById("global-discord-user").focus();
+                return;
+            }
+
+            const code = document.getElementById("mission-code").value.trim();
+            const sector = document.getElementById("mission-sector").value;
+
+            if (!code || !sector) {
+                showToast("بيانات ناقصة", "يرجى إدخال كودك العسكري واختيار قطاعك قبل الانتقال للتالي.", "warning");
+                return;
+            }
+
+            // اختيار مهمة من مهام القطاع (للمرور تظهر المهمة المطلوبة أولاً مع إمكانية التبديل لباقي المهام)
+            const missionsList = SECTOR_MISSIONS[sector];
+            if (currentMissionIndex === -1 || !currentAssignedMission) {
+                currentMissionIndex = 0;
+            }
+            currentAssignedMission = missionsList[currentMissionIndex];
+
+            renderAssignedMission(sector);
+
+            document.getElementById("mission-step-1").classList.add("hidden");
+            document.getElementById("mission-step-3").classList.add("hidden");
+            document.getElementById("mission-step-2").classList.remove("hidden");
+            updateMissionStepBadges(2);
+        }
+
+        function rerollMission() {
+            const sector = document.getElementById("mission-sector").value;
+            const missionsList = SECTOR_MISSIONS[sector];
+            let nextIdx = Math.floor(Math.random() * missionsList.length);
+            if (nextIdx === currentMissionIndex && missionsList.length > 1) {
+                nextIdx = (nextIdx + 1) % missionsList.length;
+            }
+            currentMissionIndex = nextIdx;
+            currentAssignedMission = missionsList[currentMissionIndex];
+            renderAssignedMission(sector);
+            showToast("تم تحديث المهمة", "تم إسناد مهمة ميدانية جديدة لك من سجل القطاع.", "success");
+        }
+
+        function renderAssignedMission(sector) {
+            document.getElementById("assigned-sector-badge").textContent = `القطاع: ${sector} (مهمة رقم #${currentMissionIndex + 1})`;
+            document.getElementById("mission-title-display").textContent = currentAssignedMission.title;
+            document.getElementById("mission-duration-display").textContent = currentAssignedMission.duration;
+            document.getElementById("mission-reward-display").textContent = currentAssignedMission.reward;
+        }
+
+        function backToMissionStep1() {
+            currentMissionIndex = -1;
+            document.getElementById("mission-step-2").classList.add("hidden");
+            document.getElementById("mission-step-1").classList.remove("hidden");
+            updateMissionStepBadges(1);
+        }
+
+        function goToMissionStep3() {
+            document.getElementById("mission-step-2").classList.add("hidden");
+            document.getElementById("mission-step-3").classList.remove("hidden");
+            updateMissionStepBadges(3);
+        }
+
+        function backToMissionStep2() {
+            document.getElementById("mission-step-3").classList.add("hidden");
+            document.getElementById("mission-step-2").classList.remove("hidden");
+            updateMissionStepBadges(2);
+        }
+
+        async function submitCompletedMission(e) {
+            e.preventDefault();
+            const mention = getFormattedMention();
+            if (!mention) {
+                showToast("تنبيه الهوية", "يرجى إدخال اسمك أو منشن الديسكورد في الخانة العلوية أولاً.", "warning");
+                document.getElementById("global-discord-user").focus();
+                return;
+            }
+
+            const code = document.getElementById("mission-code").value.trim();
+            const sector = document.getElementById("mission-sector").value;
+            const completedCount = document.getElementById("mission-completed-count").value.trim();
+            const actualTime = document.getElementById("mission-actual-time").value.trim();
+            const assistants = document.getElementById("mission-assistants").value.trim();
+
+            const payload = {
+                username: "وزارة الداخلية - نظام المركبات والمهام",
+                content: `🚓 **تقرير إنجاز مهمة ميدانية مرفوع من:** ${mention}`,
+                embeds: [
+                    {
+                        title: "✅ توثيق إنجاز مهمة ميدانية (نظام المركبات)",
+                        description: `أتم العسكري **${code}** من قطاع **${sector}** المهمة الميدانية الموكلة إليه بنجاح.`,
+                        color: 12951641, // ذهبي ملكي
+                        fields: [
+                            { name: "📟 الكود العسكري", value: `\`${code}\``, inline: true },
+                            { name: "🛡️ القطاع", value: sector, inline: true },
+                            { name: "🏆 الجائزة المستحقة", value: currentAssignedMission.reward, inline: true },
+                            { name: "📋 المهمة المسندة", value: `**${currentAssignedMission.title}**\n*(المدة المقررة: ${currentAssignedMission.duration})*`, inline: false },
+                            { name: "🔢 كم خلصت مهمة؟", value: completedCount, inline: true },
+                            { name: "⏱️ كم المدة المستغرقة؟", value: actualTime, inline: true },
+                            { name: "🤝 بمساعدة مين؟", value: assistants, inline: true }
+                        ],
+                        footer: {
+                            text: "وزارة الداخلية • إدارة الدوريات والمركبات"
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            const btn = document.getElementById("btn-submit-mission");
+            const ok = await sendToWebhook(WEBHOOKS.MISSIONS, payload, btn, btn.innerHTML);
+            if (ok) {
+                document.getElementById("mission-step-3").reset();
+                document.getElementById("mission-code").value = "";
+                document.getElementById("mission-sector").value = "";
+                currentMissionIndex = -1;
+                currentAssignedMission = null;
+                document.getElementById("mission-step-3").classList.add("hidden");
+                document.getElementById("mission-step-1").classList.remove("hidden");
+                updateMissionStepBadges(1);
+            }
+        }
+
+        // نسخ الكود المصدري كاملاً لسهولة الرفع على GitHub
+        function copySourceForGitHub() {
+            const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const textarea = document.createElement("textarea");
+            textarea.value = fullHtml;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("تم نسخ الكود بنجاح", "تم نسخ كود HTML كاملاً! الصقه في ملف باسم index.html في مستودع GitHub الخاص بك.", "success");
+            } catch (err) {
+                showToast("خطأ في النسخ", "يرجى نسخ الكود يدوياً من المحرر.", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+
+</body></html>
